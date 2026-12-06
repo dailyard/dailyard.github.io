@@ -10,7 +10,10 @@
 <meta property="og:description" content="Choisis ta distance, sors avant minuit, grimpe au classement du jour. En marchant aussi, ça compte.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dailyard.github.io/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1603455778956-d71832eafa4e?auto=format&fit=crop&w=1200&q=70">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1603455778956-d71832eafa4e?auto=format&fit=crop&w=1800&q=70">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -22,8 +25,8 @@
   --r:18px; --max:1140px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.6 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:80px}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.6 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.03em}
@@ -69,7 +72,7 @@ section{padding:110px 0;position:relative}
 .hero::before{content:"";position:absolute;width:900px;height:900px;right:-260px;top:-200px;background:radial-gradient(circle,rgba(60,255,107,.16),transparent 60%);pointer-events:none}
 .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(229,218,195,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(229,218,195,.04) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 75%);pointer-events:none}
 .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center;position:relative;z-index:1;width:100%}
-.hero h1{font-size:clamp(48px,7.6vw,100px);font-weight:900;letter-spacing:-.045em;line-height:.95;margin-bottom:26px}
+.hero h1{font-size:clamp(46px,7vw,94px);font-weight:900;letter-spacing:-.045em;line-height:.95;margin-bottom:26px}
 .hero h1 .ligne{display:block}
 .rot{display:inline-block;position:relative;color:var(--vert);min-width:7.4ch}
 .rot span{display:inline-block;animation:monte .5s cubic-bezier(.2,.8,.2,1)}
@@ -108,7 +111,8 @@ section{padding:110px 0;position:relative}
 .btn-app{margin-top:10px;background:var(--menthe);color:var(--sur-menthe);text-align:center;padding:10px;border-radius:12px;font-weight:700}
 
 /* Bandeau défilant */
-.bande{background:var(--vert);color:var(--nuit);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:-26px -10px 0;position:relative;z-index:2}
+.bande-box{overflow:hidden;padding:26px 0;margin:-52px 0 -26px;position:relative;z-index:2}
+.bande{background:var(--vert);color:var(--nuit);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:0 -24px;box-shadow:0 18px 40px -20px rgba(20,17,12,.5)}
 .bande .piste{display:flex;gap:42px;white-space:nowrap;animation:defile 28s linear infinite;font-weight:900;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.01em;width:max-content}
 .bande .piste span::after{content:"✦";margin-left:42px;font-size:.7em;vertical-align:middle}
 @keyframes defile{to{transform:translateX(-50%)}}
@@ -232,9 +236,75 @@ footer a:hover{color:var(--creme);text-decoration:underline}
 footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-top:22px;margin-top:10px;font-size:13px;color:#7D7565}
 @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
 
+/* Aperçu de l'appli */
+.apercu{background:var(--surface);border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);overflow:hidden}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:60px;align-items:start}
+.trio figure{margin:0;text-align:center}
+.trio figure:nth-child(2){margin-top:-28px}
+.trio .phone{width:268px;aspect-ratio:9/16.5;animation:none;box-shadow:0 0 0 1px rgba(20,17,12,.08),0 50px 90px -40px rgba(20,17,12,.55)}
+.trio figcaption{margin-top:22px}
+.trio figcaption b{display:block;font-size:18px;margin-bottom:4px}
+.trio figcaption span{color:var(--second);font-size:15px}
+.s-titre{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:2px 0 4px}
+.s-sous{color:var(--second);font-size:11px;margin-bottom:12px}
+.opt{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--trait);border-radius:12px;margin-bottom:7px;background:#fff}
+.opt b{font-size:15px;letter-spacing:-.02em}
+.opt span{color:var(--second);font-size:10.5px;margin-left:auto}
+.opt i{width:14px;height:14px;border-radius:50%;border:2px solid var(--trait);flex:none}
+.opt.on{border-color:var(--nuit);box-shadow:inset 0 0 0 1px var(--nuit)}
+.opt.on i{border:4px solid var(--nuit);background:var(--vert)}
+.go{margin-top:auto;background:var(--nuit);color:var(--vert);text-align:center;padding:12px;border-radius:12px;font-weight:800;font-size:13px}
+.valide{display:grid;place-items:center;text-align:center;margin:14px 0 12px}
+.valide .rond{width:84px;height:84px;border-radius:50%;background:var(--vert);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(60,255,107,.18),0 0 0 22px rgba(60,255,107,.08)}
+.valide b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:22px}
+.valide small{color:var(--second);font-size:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+.stats div{background:var(--surface);border-radius:11px;padding:9px 10px;text-align:left}
+.stats small{display:block;color:var(--second);font-size:9.5px;text-transform:uppercase;letter-spacing:.06em}
+.stats b{font-size:15px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.serie{font-size:46px;font-weight:900;letter-spacing:-.05em;line-height:1;margin:6px 0 2px}
+.serie small{font-size:15px;letter-spacing:0;font-weight:700;margin-left:4px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0}
+.cal i{aspect-ratio:1;border-radius:5px;background:var(--trait)}
+.cal i.f{background:var(--vert)}.cal i.g{background:#A6D8F0}.cal i.a{background:transparent;box-shadow:inset 0 0 0 2px var(--nuit)}
+.legende{display:flex;gap:10px;font-size:10px;color:var(--second);flex-wrap:wrap}
+.legende span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--vert)}
+.legende span.g::before{background:#A6D8F0}
+@media(max-width:900px){.trio{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin:44px -24px 0;padding:10px 24px 30px;scrollbar-width:none}.trio::-webkit-scrollbar{display:none}.trio figure{flex:0 0 280px;scroll-snap-align:center}.trio figure:nth-child(2){margin-top:0}}
+.glisse{display:none;text-align:center;color:var(--second);font-size:13px}
+@media(max-width:900px){.glisse{display:block}}
+
+/* Une journée */
+.journee{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:56px;position:relative}
+.moment{position:relative;border-radius:var(--r);overflow:hidden;min-height:400px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:var(--creme);background:var(--nuit) center/cover}
+.moment::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,17,12,.96) 18%,rgba(20,17,12,.15) 70%)}
+.moment>*{position:relative}
+.moment .h{font-size:42px;font-weight:900;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.moment .h small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--vert);margin-bottom:8px}
+.moment h3{margin:12px 0 6px}
+.moment p{color:#D3CAB6;margin:0;font-size:15px}
+.moment .km{position:absolute;top:18px;right:18px;background:var(--vert);color:var(--nuit);font-weight:800;font-size:13px;padding:5px 11px;border-radius:999px}
+@media(max-width:1000px){.journee{grid-template-columns:repeat(2,minmax(0,1fr))}.moment{min-height:340px}}
+@media(max-width:560px){.journee{grid-template-columns:1fr}.moment{min-height:300px}}
+
+/* Bouton fixe sur téléphone */
+.cta-mobile{display:none}
+@media(max-width:760px){.cta-mobile{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:60;transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.cta-mobile.on{transform:none}footer{padding-bottom:110px}}
+.places{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:#CFC6B2}
+.places b{color:var(--vert)}
+.mail{display:block;margin-top:18px;font-size:14px;color:#A9A08E}
+.mail a{color:var(--creme)}
+
 /* Photos */
-.hero .photo{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1603455778956-d71832eafa4e?auto=format&fit=crop&w=1800&q=70") center 40%/cover;opacity:.5}
-.hero .voile{position:absolute;inset:0;background:linear-gradient(90deg,var(--nuit) 0%,rgba(20,17,12,.92) 38%,rgba(20,17,12,.55) 70%,rgba(20,17,12,.75) 100%),linear-gradient(0deg,var(--nuit) 0%,transparent 30%)}
+.hero .photo{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1603455778956-d71832eafa4e?auto=format&fit=crop&w=1800&q=70") center 40%/cover;opacity:.7}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(90deg,var(--nuit) 0%,rgba(20,17,12,.9) 34%,rgba(20,17,12,.35) 68%,rgba(20,17,12,.55) 100%),linear-gradient(0deg,var(--nuit) 0%,transparent 28%)}
+@media(max-width:900px){.hero .voile{background:linear-gradient(180deg,rgba(20,17,12,.72) 0%,rgba(20,17,12,.88) 45%,var(--nuit) 100%)}}
+.choix{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:24px}
+.choix span{padding:8px 15px;border-radius:999px;border:1px solid rgba(229,218,195,.25);font-weight:700;font-size:15px;background:rgba(20,17,12,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.choix .sig{background:var(--vert);color:var(--nuit);border-color:var(--vert)}
+.choix small{color:#A9A08E;font-size:14px;margin-left:6px}
+.confiance{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;font-weight:500;color:#CFC6B2}
+.confiance li::before{content:"✓";color:var(--vert);font-weight:900;margin-right:7px}
 .etape .vis{display:block;width:calc(100% + 56px);height:190px;object-fit:cover;margin:-30px -28px 0}
 .etape .ico{margin-top:-24px;border:3px solid #fff;z-index:1}
 .etape .n{color:#fff;z-index:1;text-shadow:0 2px 20px rgba(0,0,0,.35);opacity:.9}
@@ -270,6 +340,7 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
     <ul>
       <li><a href="#concept">Le concept</a></li>
       <li><a href="#distances">Les distances</a></li>
+      <li><a href="#apercu">L'appli</a></li>
       <li><a href="#classements">Classements</a></li>
       <li><a href="#faq">Questions</a></li>
     </ul>
@@ -284,18 +355,20 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
   <div class="photo" aria-hidden="true"></div><div class="voile" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <span class="tag"><span class="pulse"></span>Bientôt sur Google Play</span>
+      <span class="tag"><span class="pulse"></span>Recrutement testeurs Android · 20 places</span>
       <h1>
         <span class="ligne">Un défi par jour.</span>
-        <span class="ligne">Ta distance : <span class="rot" id="rot"><span>5 km</span></span></span>
-        <span class="ligne">Ton classement.</span>
+        <span class="ligne">Ta distance.</span>
+        <span class="ligne vert">Ton classement.</span>
       </h1>
       <p class="lead">Chaque jour, de minuit à minuit, tu choisis ta distance. Tu marches, tu trottines ou tu cours, quand tu veux. Et le soir, tu regardes où tu te places.</p>
+      <div class="choix"><span>3 km</span><span>5 km</span><span class="sig">6,706 km</span><span>10 km</span><small>au choix, chaque jour</small></div>
       <div class="ctas">
         <a class="btn btn-vert" href="#rejoindre">Je veux être testeur →</a>
         <a class="btn btn-ligne" href="#concept">Comment ça marche</a>
       </div>
       <div class="chrono"><span class="pulse"></span>Le défi du jour se termine dans <b id="chrono">--:--:--</b></div>
+      <ul class="confiance"><li>Gratuit</li><li>Sans pub</li><li>Marche acceptée</li><li>Dès 15 ans</li></ul>
     </div>
 
     <div aria-hidden="true">
@@ -324,7 +397,7 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
   </div>
 </section>
 
-<div class="bande" aria-hidden="true"><div class="piste" id="piste"></div></div>
+<div class="bande-box" aria-hidden="true"><div class="bande"><div class="piste" id="piste"></div></div></div>
 
 <!-- CONCEPT -->
 <section id="concept">
@@ -338,7 +411,7 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
       <div class="etape rv"><span class="n">1</span><img class="vis" loading="lazy" src="https://images.unsplash.com/photo-1580058572462-98e2c0e0e2f0?auto=format&fit=crop&w=700&q=70" alt="Baskets sur un sentier de terre">
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></div>
         <h3>Choisis ta distance</h3><p>3 km, 5 km, 6,706 km ou 10 km. Tu peux en changer chaque jour, selon ton humeur et ton agenda.</p></div>
-      <div class="etape rv"><span class="n">2</span><img class="vis" loading="lazy" src="https://images.unsplash.com/photo-1691605085147-646fd8059b6d?auto=format&fit=crop&w=700&q=70" alt="Deux personnes marchant dans un parc">
+      <div class="etape rv"><span class="n">2</span><img class="vis" loading="lazy" src="https://images.unsplash.com/photo-1513593771513-7b58b6c4af38?auto=format&fit=crop&w=700&q=70" alt="Deux personnes au coucher du soleil">
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
         <h3>Sors quand tu veux</h3><p>Le matin, à midi ou à 23 h. D'un coup ou en plusieurs fois dans la journée. L'appli additionne tout.</p></div>
       <div class="etape rv"><span class="n">3</span><img class="vis" loading="lazy" src="https://images.unsplash.com/photo-1769284331730-9955c15e7dac?auto=format&fit=crop&w=700&q=70" alt="Groupe de coureurs sur une promenade">
@@ -368,6 +441,55 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
   </div>
 </section>
 
+<!-- APERÇU DE L'APPLI -->
+<section class="apercu" id="apercu">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="tag">L'appli</span>
+      <h2>Trois écrans. Zéro prise de tête.</h2>
+      <p class="lead">Tu choisis, tu sors, tu valides. L'appli s'occupe du GPS, du calcul et du classement.</p>
+    </div>
+    <div class="trio">
+      <figure class="rv">
+        <div class="phone" aria-hidden="true"><div class="ecran">
+          <div class="encoche"></div>
+          <div class="haut"><span class="logo"><svg><use href="#d3"/></svg>DAILYARD</span><span class="flamme">🔥 24</span></div>
+          <div class="s-titre">Ton défi du jour</div><div class="s-sous">Dimanche · fin à minuit</div>
+          <div class="opt"><i></i><b>3 km</b><span>La Balade</span></div>
+          <div class="opt"><i></i><b>5 km</b><span>La Classique</span></div>
+          <div class="opt on"><i></i><b>6,706 km</b><span>La Yard</span></div>
+          <div class="opt"><i></i><b>10 km</b><span>La Costaude</span></div>
+          <div class="go">C'est parti</div>
+        </div></div>
+        <figcaption><b>1. Choisis</b><span>Ta distance du jour, en un geste.</span></figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="phone" aria-hidden="true"><div class="ecran">
+          <div class="encoche"></div>
+          <div class="haut"><span class="logo"><svg><use href="#d3"/></svg>DAILYARD</span><span class="flamme">🔥 25</span></div>
+          <div class="valide"><div class="rond"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#14110C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Boucle validée !</b><small>Ta série passe à 25 jours</small></div>
+          <div class="stats"><div><small>Distance</small><b>6,71 km</b></div><div><small>Durée</small><b>52:14</b></div><div><small>Rang du jour</small><b>12e</b></div><div><small>Catégorie</small><b>18-24 ans</b></div></div>
+          <div class="go">Voir le classement</div>
+        </div></div>
+        <figcaption><b>2. Valide</b><span>Le GPS compte, la boucle se valide toute seule.</span></figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="phone" aria-hidden="true"><div class="ecran">
+          <div class="encoche"></div>
+          <div class="haut"><span class="logo"><svg><use href="#d3"/></svg>DAILYARD</span><span class="flamme">Profil</span></div>
+          <div class="s-sous" style="margin:4px 0 0">Ma série en cours</div>
+          <div class="serie">25<small>jours 🔥</small></div>
+          <div class="cal" id="cal"></div>
+          <div class="legende"><span>Défi validé</span><span class="g">Gel utilisé</span></div>
+          <div class="go" style="background:var(--surface);color:var(--encre)">🧊 Gel du mois : disponible</div>
+        </div></div>
+        <figcaption><b>3. Tiens</b><span>Chaque jour compte. Ta série grandit.</span></figcaption>
+      </figure>
+    </div>
+    <p class="glisse">Fais glisser pour voir les écrans →</p>
+  </div>
+</section>
+
 <!-- CLASSEMENTS -->
 <section id="classements" class="dark">
   <div class="wrap classe">
@@ -388,6 +510,23 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
       <div class="filtres" id="ongF"></div>
       <ol class="rangs" id="rangs"></ol>
       <div class="pied">Exemple d'affichage. Les pseudos sont fictifs.</div>
+    </div>
+  </div>
+</section>
+
+<!-- UNE JOURNÉE -->
+<section id="journee">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">24 heures pour sortir</span>
+      <h2>Il y a toujours un moment<br>pour ta sortie.</h2>
+      <p class="lead">Le défi dure de minuit à minuit. Avant le travail, à la pause ou tard le soir : c'est toi qui choisis.</p>
+    </div>
+    <div class="journee">
+      <article class="moment rv" style="background-image:url(https://images.unsplash.com/photo-1477332552946-cfb384aeaf1c?auto=format&fit=crop&w=700&q=70)"><span class="km">5 km</span><div class="h"><small>Le matin</small>07:10</div><h3>Avant le travail</h3><p>5 km pour se réveiller. Le café a meilleur goût après.</p></article>
+      <article class="moment rv" style="background-image:url(https://images.unsplash.com/photo-1691605085147-646fd8059b6d?auto=format&fit=crop&w=700&q=70)"><span class="km">3 km</span><div class="h"><small>Le midi</small>12:30</div><h3>Pause déjeuner</h3><p>3 km à pied autour du bureau. Défi validé, série +1.</p></article>
+      <article class="moment rv" style="background-image:url(https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=700&q=70)"><span class="km">6,706 km</span><div class="h"><small>Le soir</small>18:45</div><h3>Entre amis</h3><p>La Yard à trois, et un œil sur le classement du soir.</p></article>
+      <article class="moment rv" style="background-image:url(https://images.unsplash.com/photo-1760706112663-1b3932597980?auto=format&fit=crop&w=700&q=70)"><span class="km">3 km</span><div class="h"><small>La nuit</small>23:15</div><h3>Dernière minute</h3><p>Il reste 45 minutes. Une petite boucle, et la série tient.</p></article>
     </div>
   </div>
 </section>
@@ -455,6 +594,7 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
     <div class="center rv"><span class="tag">Questions</span><h2>Tu te demandes…</h2></div>
     <div class="faq rv">
       <details><summary>C'est vraiment gratuit ?</summary><p>Oui. DAILYARD est gratuit, sans abonnement et sans publicité.</p></details>
+      <details><summary>Quelles distances sont proposées ?</summary><p>3 km, 5 km, 6,706 km (la distance signature de DAILYARD) et 10 km. Chaque distance a son propre classement du jour.</p></details>
       <details><summary>Je peux changer de distance tous les jours ?</summary><p>Oui. Chaque jour, tu choisis la distance qui te va. Ta série continue tant que tu valides un défi par jour, quelle que soit la distance.</p></details>
       <details><summary>La marche compte vraiment ?</summary><p>Oui, à 100 %. Il n'y a pas de temps maximum : tant que la distance est faite avant minuit, le défi est validé.</p></details>
       <details><summary>Je peux faire ma distance en plusieurs fois ?</summary><p>Oui. Un bout le matin, un bout le soir : l'appli additionne tes sorties de la journée.</p></details>
@@ -473,15 +613,19 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
     <svg class="grandlogo" aria-hidden="true"><use href="#d3"/></svg>
     <h2>Ta première sortie<br><span class="vert">commence ce soir.</span></h2>
     <p class="lead">On cherche nos premiers testeurs sur Android. Envoie-nous un message, et tu fais partie de l'aventure dès le début.</p>
+    <div class="places"><span class="pulse"></span><span><b>20 places</b> pour le test fermé sur Android</span></div>
     <div class="ctas">
       <a class="btn btn-vert" href="mailto:dailyard.running@gmail.com?subject=Je%20veux%20%C3%AAtre%20testeur%20DAILYARD">Je veux être testeur →</a>
       <a class="btn btn-ligne" href="https://www.instagram.com/dailyard/" rel="noopener">Instagram</a>
       <a class="btn btn-ligne" href="https://www.tiktok.com/@daily.yard.app" rel="noopener">TikTok</a>
     </div>
+    <span class="mail">Ou écris directement à <a href="mailto:dailyard.running@gmail.com">dailyard.running@gmail.com</a></span>
   </div>
 </section>
 
 </main>
+
+<a class="btn btn-vert cta-mobile" id="ctaM" href="#rejoindre">Devenir testeur · 20 places</a>
 
 <footer>
   <div class="wrap">
@@ -522,9 +666,6 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
   ];
   function fmt(h){var m=Math.round(h*60);if(m<60)return m+" min";var hh=Math.floor(m/60),mm=m%60;return hh+" h "+(mm<10?"0":"")+mm;}
 
-  /* Mot qui tourne dans le titre */
-  var rot=document.getElementById("rot"),mots=["3 km","5 km","6,706 km","10 km"],ir=1;
-  setInterval(function(){ir=(ir+1)%mots.length;rot.innerHTML="<span>"+mots[ir]+"</span>";},2200);
 
   /* Compte à rebours jusqu'à minuit */
   var ch=document.getElementById("chrono");
@@ -570,6 +711,16 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
     h+='<li class="moi" style="animation-delay:320ms"><span class="r">'+(fd===4?18:27)+'</span><span class="av" style="background:#3CFF6B">T</span><span class="nm">Toi<small>Et demain, plus haut ?</small></span><span class="t">'+(fd===4?"23 j":"en cours")+'</span></li>';
     rangs.innerHTML=h;}
   board();
+
+  /* Calendrier de la série */
+  var cal=document.getElementById("cal"),c="";
+  for(var q=0;q<35;q++){c+='<i class="'+(q===34?"a":q===17?"g":q<9?"":"f")+'"></i>';}
+  cal.innerHTML=c;
+
+  /* Bouton fixe sur téléphone */
+  var ctaM=document.getElementById("ctaM"),fin=document.getElementById("rejoindre");
+  function cm(){var r=fin.getBoundingClientRect();ctaM.classList.toggle("on",window.scrollY>650&&r.top>window.innerHeight);}
+  window.addEventListener("scroll",cm,{passive:true});cm();
 
   /* Barre du haut et apparitions */
   var nav=document.getElementById("nav");
