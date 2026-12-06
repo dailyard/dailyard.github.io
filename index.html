@@ -3,326 +3,563 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DAILYARD — Une boucle par jour</title>
-<meta name="description" content="DAILYARD : une boucle de 6,706 km par jour, avant minuit. En courant ou en marchant, seul ou entre amis. Gratuit, sans pub.">
-<meta property="og:title" content="DAILYARD — Une boucle par jour">
-<meta property="og:description" content="6,706 km par jour, avant minuit. En courant ou en marchant. Tout le monde peut le faire.">
+<title>DAILYARD — Un défi par jour. Ta distance. Ton classement.</title>
+<meta name="description" content="DAILYARD : chaque jour, de minuit à minuit, choisis ta distance, marche ou cours, et grimpe dans le classement du jour. Gratuit, ouvert à tous.">
+<meta name="theme-color" content="#14110C">
+<meta property="og:title" content="DAILYARD — Un défi par jour">
+<meta property="og:description" content="Choisis ta distance, sors avant minuit, grimpe au classement du jour. En marchant aussi, ça compte.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dailyard.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --fond:#FAF9F6; --surface:#F2F1EC; --encre:#2A2A28; --trait:#E2E0D8;
-    --accent:#9ED9BE; --sur-accent:#1E3A2E; --second:#6E6C66; --blanc:#FFFFFF;
-    --r:14px; --max:1080px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.65 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-  a{color:var(--sur-accent)}
-  img{max-width:100%}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
-  h1,h2,h3{font-weight:700;line-height:1.15;margin:0;letter-spacing:-0.01em}
-  h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
-  h3{font-size:19px;font-weight:600;margin-bottom:6px}
-  p{margin:0 0 14px}
-  .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sur-accent);background:rgba(158,217,190,.35);padding:5px 12px;border-radius:999px;margin-bottom:16px}
-  .lead{font-size:clamp(18px,2.2vw,21px);color:var(--second);max-width:640px}
-  section{padding:84px 0;border-top:1px solid var(--trait)}
-  .center{text-align:center}
-  .center .lead{margin-left:auto;margin-right:auto}
+:root{
+  --nuit:#14110C; --nuit2:#1E1A14; --nuit3:#2A251D; --creme:#E5DAC3; --vert:#3CFF6B;
+  --fond:#FAF9F6; --surface:#F2F1EC; --encre:#2A2A28; --trait:#E2E0D8;
+  --menthe:#9ED9BE; --sur-menthe:#1E3A2E; --second:#6E6C66;
+  --r:18px; --max:1140px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.6 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.03em}
+h2{font-size:clamp(34px,5.2vw,62px);font-weight:800;margin-bottom:18px}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px;line-height:1.2}
+p{margin:0 0 14px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:999px;background:rgba(158,217,190,.35);color:var(--sur-menthe);margin-bottom:22px}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--second);max-width:620px}
+section{padding:110px 0;position:relative}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.vert{color:var(--vert)}
+.dark{background:var(--nuit);color:var(--creme)}
+.dark .lead{color:#A9A08E}
+.dark .tag{background:rgba(60,255,107,.12);color:var(--vert)}
 
-  /* Barre du haut */
-  .nav{position:sticky;top:0;z-index:10;background:rgba(250,249,246,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
-  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-  .logo{font-weight:800;font-size:19px;letter-spacing:.06em;text-decoration:none;color:var(--encre);display:flex;align-items:center;gap:10px}
-  .logo i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--encre);color:var(--fond);font-style:normal;font-size:15px;letter-spacing:0}
-  .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:15px}
-  .nav ul a{color:var(--second);text-decoration:none}
-  .nav ul a:hover{color:var(--encre)}
-  @media(max-width:760px){.nav ul{display:none}}
+/* Logo */
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;font-size:19px;letter-spacing:.08em}
+.logo svg{width:34px;height:34px;flex:none}
 
-  /* Boutons */
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:var(--r);font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;transition:background .15s,border-color .15s}
-  .btn-main{background:var(--accent);color:var(--sur-accent)}
-  .btn-main:hover{background:#8BCFB0}
-  .btn-ghost{background:var(--blanc);color:var(--encre);border-color:var(--trait)}
-  .btn-ghost:hover{border-color:var(--second)}
-  .btn-sm{padding:9px 16px;font-size:14px}
-  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .center .ctas{justify-content:center}
+/* Barre du haut */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent;color:var(--creme)}
+.nav.solid{background:rgba(20,17,12,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(229,218,195,.1)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none;opacity:.75;transition:opacity .2s}
+.nav ul a:hover{opacity:1}
+@media(max-width:860px){.nav ul{display:none}}
 
-  /* Hero */
-  .hero{padding:72px 0 84px;border-top:0}
-  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-  .hero h1{font-size:clamp(42px,6.4vw,74px);font-weight:800;letter-spacing:-0.025em;margin-bottom:20px}
-  .hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent) 62%);padding:0 4px}
-  .hero .note{font-size:14px;color:var(--second);margin-top:16px}
-  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:44px}}
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid transparent;transition:transform .15s,box-shadow .2s,background .2s;cursor:pointer;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-vert{background:var(--vert);color:var(--nuit);box-shadow:0 10px 40px -10px rgba(60,255,107,.6)}
+.btn-vert:hover{box-shadow:0 14px 50px -8px rgba(60,255,107,.8)}
+.btn-ligne{border-color:rgba(229,218,195,.25);color:var(--creme)}
+.btn-ligne:hover{border-color:var(--creme)}
+.btn-noir{background:var(--nuit);color:var(--creme)}
+.btn-sm{padding:10px 18px;font-size:14px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.center .ctas{justify-content:center}
 
-  /* Carte « boucle du jour » */
-  .phone{background:var(--blanc);border:1px solid var(--trait);border-radius:28px;padding:22px;max-width:360px;margin:0 auto;width:100%}
-  .phone .top{display:flex;justify-content:space-between;font-size:13px;color:var(--second);margin-bottom:14px}
-  .ring{position:relative;width:200px;height:200px;margin:4px auto 16px}
-  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-  .ring .val{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-  .ring .val b{font-size:38px;font-weight:800;letter-spacing:-0.02em}
-  .ring .val span{font-size:13px;color:var(--second)}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .stat{background:var(--surface);border-radius:12px;padding:10px;text-align:center}
-  .stat b{display:block;font-size:18px}
-  .stat span{font-size:12px;color:var(--second)}
-  .phone .tag{margin-top:14px;font-size:13px;text-align:center;color:var(--sur-accent);background:rgba(158,217,190,.35);border-radius:10px;padding:8px}
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:900px;height:900px;right:-260px;top:-200px;background:radial-gradient(circle,rgba(60,255,107,.16),transparent 60%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(229,218,195,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(229,218,195,.04) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 75%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center;position:relative;z-index:1;width:100%}
+.hero h1{font-size:clamp(48px,7.6vw,100px);font-weight:900;letter-spacing:-.045em;line-height:.95;margin-bottom:26px}
+.hero h1 .ligne{display:block}
+.rot{display:inline-block;position:relative;color:var(--vert);min-width:7.4ch}
+.rot span{display:inline-block;animation:monte .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes monte{from{transform:translateY(60%);opacity:0;filter:blur(6px)}to{transform:none;opacity:1;filter:none}}
+.hero .lead{font-size:clamp(18px,2vw,22px);max-width:560px}
+.chrono{display:inline-flex;align-items:center;gap:14px;margin-top:30px;padding:12px 18px 12px 14px;border:1px solid rgba(229,218,195,.14);border-radius:999px;background:rgba(229,218,195,.04);font-size:14px;color:#A9A08E}
+.chrono b{font-variant-numeric:tabular-nums;color:var(--creme);font-size:17px;letter-spacing:.02em}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--vert);box-shadow:0 0 0 0 rgba(60,255,107,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(60,255,107,0)}100%{box-shadow:0 0 0 0 rgba(60,255,107,0)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:60px}.hero{padding-top:110px}}
 
-  /* Étapes */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
-  .card{background:var(--blanc);border:1px solid var(--trait);border-radius:var(--r);padding:24px}
-  .card .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--sur-accent);font-weight:700;margin-bottom:14px}
-  .card p{color:var(--second);margin:0;font-size:16px}
-  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+/* Téléphone */
+.phone{width:310px;max-width:100%;margin:0 auto;aspect-ratio:9/19;border-radius:46px;background:#0B0907;padding:12px;box-shadow:0 0 0 1px rgba(229,218,195,.12),0 50px 100px -30px rgba(0,0,0,.8),0 0 120px -20px rgba(60,255,107,.25);position:relative;animation:flotte 6s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-12px) rotate(.4deg)}}
+.ecran{height:100%;border-radius:36px;background:var(--fond);color:var(--encre);overflow:hidden;display:flex;flex-direction:column;padding:16px 16px 12px;font-size:12px;position:relative}
+.ecran .encoche{width:96px;height:24px;background:#0B0907;border-radius:0 0 16px 16px;position:absolute;top:0;left:50%;transform:translateX(-50%)}
+.ecran .haut{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px}
+.ecran .haut .logo{font-size:12px;gap:7px;color:var(--encre)}
+.ecran .haut .logo svg{width:22px;height:22px}
+.flamme{background:var(--surface);border-radius:999px;padding:4px 9px;font-weight:700;font-size:11px}
+.puces{display:flex;gap:5px;margin-bottom:12px}
+.puces span{flex:1;text-align:center;padding:6px 0;border-radius:10px;border:1px solid var(--trait);font-weight:600;font-size:10.5px;color:var(--second);transition:all .3s}
+.puces span.on{background:var(--nuit);color:var(--vert);border-color:var(--nuit)}
+.anneau{position:relative;width:170px;height:170px;margin:4px auto 10px}
+.anneau svg{width:100%;height:100%;transform:rotate(-90deg)}
+.anneau .txt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.anneau .txt b{font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.anneau .txt small{color:var(--second);font-size:10.5px}
+.mini{background:var(--surface);border-radius:14px;padding:10px 12px;margin-top:auto}
+.mini h4{margin:0 0 6px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--second)}
+.mini .l{display:flex;align-items:center;gap:8px;padding:4px 0;font-weight:500}
+.mini .l i{font-style:normal;width:16px;font-weight:800;color:var(--second)}
+.mini .l .av{width:18px;height:18px;border-radius:50%;flex:none}
+.mini .l em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums;color:var(--second)}
+.mini .l.moi{color:var(--sur-menthe);font-weight:700}
+.btn-app{margin-top:10px;background:var(--menthe);color:var(--sur-menthe);text-align:center;padding:10px;border-radius:12px;font-weight:700}
 
-  /* Marche */
-  .walk{background:var(--surface)}
-  .walk .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-  .paces{display:grid;gap:12px}
-  .pace{display:flex;align-items:center;justify-content:space-between;background:var(--blanc);border:1px solid var(--trait);border-radius:var(--r);padding:16px 20px}
-  .pace b{font-size:22px;font-weight:700}
-  .pace span{color:var(--second);font-size:15px}
-  .pace .ok{font-size:13px;font-weight:600;color:var(--sur-accent);background:rgba(158,217,190,.45);border-radius:999px;padding:4px 10px}
-  .small{font-size:13px;color:var(--second)}
-  @media(max-width:860px){.walk .wrap{grid-template-columns:1fr}}
+/* Bandeau défilant */
+.bande{background:var(--vert);color:var(--nuit);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:-26px -10px 0;position:relative;z-index:2}
+.bande .piste{display:flex;gap:42px;white-space:nowrap;animation:defile 28s linear infinite;font-weight:900;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.01em;width:max-content}
+.bande .piste span::after{content:"✦";margin-left:42px;font-size:.7em;vertical-align:middle}
+@keyframes defile{to{transform:translateX(-50%)}}
 
-  /* Fonctionnalités */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
-  .feat .ic{width:44px;height:44px;border-radius:12px;background:var(--surface);display:grid;place-items:center;margin-bottom:14px}
-  .feat .ic svg{width:22px;height:22px;stroke:var(--sur-accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
-  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+/* Étapes */
+.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.etape{background:#fff;border:1px solid var(--trait);border-radius:var(--r);padding:30px 28px;position:relative;overflow:hidden}
+.etape .n{font-size:84px;font-weight:900;letter-spacing:-.06em;line-height:1;color:var(--surface);position:absolute;right:18px;top:8px}
+.etape .ico{width:48px;height:48px;border-radius:14px;background:var(--nuit);color:var(--vert);display:grid;place-items:center;margin-bottom:20px;position:relative}
+.etape p{color:var(--second);margin:0;position:relative}
+.etape h3{position:relative}
+@media(max-width:860px){.etapes{grid-template-columns:1fr}}
 
-  /* Esprit */
-  .spirit{background:var(--encre);color:var(--fond);border-top:0}
-  .spirit .lead{color:#C9C6BE}
-  .spirit .eyebrow{background:rgba(158,217,190,.18);color:var(--accent)}
-  .vals{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
-  .val-c{border:1px solid #45443F;border-radius:var(--r);padding:22px}
-  .val-c h3{color:var(--accent)}
-  .val-c p{color:#C9C6BE;font-size:15px;margin:0}
-  @media(max-width:900px){.vals{grid-template-columns:1fr 1fr}}
-  @media(max-width:560px){.vals{grid-template-columns:1fr}}
+/* Choix de la distance */
+.dist-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px}
+.dist{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--trait);background:#fff;border-radius:var(--r);padding:24px 20px;transition:all .25s;position:relative}
+.dist:hover{border-color:var(--encre);transform:translateY(-3px)}
+.dist:focus-visible{outline:3px solid var(--menthe);outline-offset:2px}
+.dist .km{font-size:clamp(34px,4vw,46px);font-weight:900;letter-spacing:-.04em;line-height:1}
+.dist .km small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:3px}
+.dist .nom{display:block;margin-top:10px;font-weight:700}
+.dist .pour{display:block;color:var(--second);font-size:14px}
+.dist .badge{position:absolute;top:-11px;right:14px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--vert);color:var(--nuit);padding:4px 8px;border-radius:999px}
+.dist.on{background:var(--nuit);color:var(--creme);border-color:var(--nuit);box-shadow:0 24px 50px -20px rgba(20,17,12,.55)}
+.dist.on .pour{color:#A9A08E}
+.dist.on .km{color:var(--vert)}
+.detail{margin-top:18px;background:var(--surface);border-radius:var(--r);padding:30px;display:grid;grid-template-columns:1.1fr 1.9fr;gap:30px;align-items:center}
+.detail h3{font-size:26px}
+.detail p{color:var(--second);margin:0}
+.allures{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.allure{background:#fff;border-radius:14px;padding:18px;text-align:center}
+.allure .em{font-size:26px;line-height:1}
+.allure b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.allure span{font-size:13px;color:var(--second)}
+@media(max-width:860px){.dist-grid{grid-template-columns:repeat(2,1fr)}.detail{grid-template-columns:1fr}}
+@media(max-width:480px){.allures{grid-template-columns:1fr}}
 
-  /* Pourquoi 6,706 */
-  .why .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
-  .big{font-size:clamp(60px,8.4vw,104px);font-weight:800;letter-spacing:-0.04em;line-height:1;white-space:nowrap}
-  .big small{font-size:.32em;margin-left:6px;font-weight:600;color:var(--second);letter-spacing:0}
-  @media(max-width:860px){.why .wrap{grid-template-columns:1fr}}
+/* Classements */
+.classe{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.points{list-style:none;padding:0;margin:26px 0 0}
+.points li{display:flex;gap:14px;padding:14px 0;border-top:1px solid rgba(229,218,195,.1)}
+.points li b{color:var(--creme)}
+.points li span{color:#A9A08E}
+.points .pt{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(60,255,107,.14);color:var(--vert);display:grid;place-items:center;font-size:14px;font-weight:800}
+.board{background:var(--nuit2);border:1px solid rgba(229,218,195,.1);border-radius:24px;padding:22px;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.board .tete{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.board .tete b{font-size:18px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--vert);text-transform:uppercase;letter-spacing:.08em}
+.onglets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.onglets button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#A9A08E;border:1px solid rgba(229,218,195,.14);transition:all .2s}
+.onglets button.on{background:var(--vert);color:var(--nuit);border-color:var(--vert)}
+.onglets button:focus-visible{outline:2px solid var(--vert)}
+.filtres{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filtres button{all:unset;cursor:pointer;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:600;background:var(--nuit3);color:#A9A08E;transition:all .2s}
+.filtres button.on{color:var(--creme);box-shadow:inset 0 0 0 1px var(--creme)}
+.rangs{list-style:none;margin:0;padding:0}
+.rangs li{display:grid;grid-template-columns:30px 34px 1fr auto;align-items:center;gap:10px;padding:11px 10px;border-radius:12px;font-size:15px;animation:apparait .45s both}
+.rangs li:nth-child(odd){background:rgba(229,218,195,.03)}
+.rangs li .r{font-weight:900;color:#A9A08E;text-align:center}
+.rangs li:nth-child(1) .r{color:#FFD45A}.rangs li:nth-child(2) .r{color:#D9D4C7}.rangs li:nth-child(3) .r{color:#E3A06B}
+.rangs .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--nuit)}
+.rangs .nm{font-weight:600}
+.rangs .nm small{display:block;color:#7D7565;font-weight:500;font-size:12px}
+.rangs .t{font-variant-numeric:tabular-nums;font-weight:700}
+.rangs li.moi{background:rgba(60,255,107,.1);box-shadow:inset 0 0 0 1px rgba(60,255,107,.4)}
+@keyframes apparait{from{opacity:0;transform:translateY(8px)}}
+.board .pied{font-size:12px;color:#7D7565;margin-top:12px;text-align:center}
+@media(max-width:900px){.classe{grid-template-columns:1fr;gap:40px}}
 
-  /* FAQ */
-  .faq{max-width:760px;margin:36px auto 0}
-  details{background:var(--blanc);border:1px solid var(--trait);border-radius:var(--r);margin-bottom:10px;padding:0 20px}
-  summary{cursor:pointer;list-style:none;font-weight:600;padding:18px 28px 18px 0;position:relative}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";position:absolute;right:0;top:14px;font-size:22px;font-weight:400;color:var(--second)}
-  details[open] summary::after{content:"−"}
-  details p{color:var(--second);font-size:16px;padding-bottom:6px}
+/* Marche */
+.marche{background:var(--menthe);color:var(--sur-menthe);overflow:hidden}
+.marche .grand{font-size:clamp(46px,9vw,124px);font-weight:900;letter-spacing:-.05em;line-height:.92;margin-bottom:26px}
+.marche .lead{color:#2F5544}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+.chiffre{background:rgba(255,255,255,.45);border-radius:var(--r);padding:26px}
+.chiffre b{display:block;font-size:clamp(34px,4vw,48px);font-weight:900;letter-spacing:-.04em;line-height:1;margin-bottom:8px}
+@media(max-width:760px){.chiffres{grid-template-columns:1fr}}
 
-  /* Appel final */
-  .final{background:var(--accent);border-top:0}
-  .final h2{color:var(--sur-accent)}
-  .final .lead{color:#2F5545}
-  .final .btn-main{background:var(--sur-accent);color:var(--fond)}
-  .final .btn-main:hover{background:#163026}
-  .final .btn-ghost{background:transparent;border-color:rgba(30,58,46,.35);color:var(--sur-accent)}
+/* Fonctions */
+.fonctions{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.fn{border:1px solid var(--trait);border-radius:var(--r);padding:28px;background:#fff;transition:transform .2s,box-shadow .2s}
+.fn:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(20,17,12,.35)}
+.fn .em{font-size:30px;display:block;margin-bottom:14px}
+.fn p{color:var(--second);margin:0}
+.fn.large{grid-column:span 2;background:var(--nuit);color:var(--creme);border-color:var(--nuit);display:flex;flex-direction:column;justify-content:flex-end;min-height:240px;position:relative;overflow:hidden}
+.fn.large p{color:#A9A08E;max-width:460px}
+.fn.large .gros{position:absolute;right:-10px;top:-30px;font-size:200px;font-weight:900;color:rgba(60,255,107,.09);letter-spacing:-.06em;line-height:1}
+@media(max-width:860px){.fonctions{grid-template-columns:1fr}.fn.large{grid-column:auto}}
 
-  /* Pied de page */
-  footer{padding:44px 0 56px;font-size:14px;color:var(--second)}
-  footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
-  footer h4{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--encre)}
-  footer ul{list-style:none;margin:0;padding:0}
-  footer li{margin:6px 0}
-  footer a{color:var(--second);text-decoration:none}
-  footer a:hover{color:var(--encre);text-decoration:underline}
-  @media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+/* Esprit */
+.esprit{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.valeur{border-top:2px solid var(--vert);padding-top:20px}
+.valeur p{color:#A9A08E;margin:0}
+@media(max-width:860px){.esprit{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.esprit{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{max-width:780px;margin:50px auto 0}
+.faq details{border-bottom:1px solid var(--trait);padding:6px 0}
+.faq summary{list-style:none;cursor:pointer;font-weight:700;font-size:18px;padding:18px 40px 18px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:28px;font-weight:400;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--second);padding-right:30px}
+
+/* Appel final */
+.final{overflow:hidden}
+.final::before{content:"";position:absolute;width:1000px;height:1000px;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(60,255,107,.18),transparent 60%);pointer-events:none}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(44px,8vw,104px);font-weight:900;letter-spacing:-.05em;line-height:.95}
+.final .grandlogo{width:90px;height:90px;margin:0 auto 30px;display:block}
+
+/* Pied de page */
+footer{background:var(--nuit);color:#A9A08E;font-size:14px;padding:60px 0 50px;border-top:1px solid rgba(229,218,195,.08)}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+footer .logo{color:var(--creme);margin-bottom:14px}
+footer h4{margin:0 0 12px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--creme)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:7px 0}
+footer a{text-decoration:none}
+footer a:hover{color:var(--creme);text-decoration:underline}
+footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-top:22px;margin-top:10px;font-size:13px;color:#7D7565}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+/* Apparition au défilement */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.vu{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<nav class="nav">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="fente"><rect width="1080" height="1080" fill="#fff"/><rect y="495" width="1080" height="89" fill="#000"/></mask>
+    <symbol id="d3" viewBox="0 0 1080 1080">
+      <rect width="1080" height="1080" rx="250" fill="#14110C"/>
+      <path mask="url(#fente)" fill="#E5DAC3" fill-rule="evenodd" d="M301 239H531A301 301 0 0 1 531 841H301ZM425 363V717H531A177 177 0 0 0 531 363Z"/>
+      <rect x="230" y="518" width="620" height="44" fill="#3CFF6B"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#"><i>D</i>DAILYARD</a>
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#d3"/></svg>DAILYARD</a>
     <ul>
       <li><a href="#concept">Le concept</a></li>
-      <li><a href="#marche">Même en marchant</a></li>
-      <li><a href="#appli">L'appli</a></li>
+      <li><a href="#distances">Les distances</a></li>
+      <li><a href="#classements">Classements</a></li>
       <li><a href="#faq">Questions</a></li>
     </ul>
-    <a class="btn btn-main btn-sm" href="#rejoindre">Je veux tester</a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">Bientôt sur Google Play</span>
-      <h1>Une boucle par jour.<br><em>Et c'est tout.</em></h1>
-      <p class="lead">6,706 km à faire avant minuit, où tu veux, quand tu veux, en courant ou en marchant. Pas de chrono à battre, pas de niveau requis : juste une bonne raison de sortir chaque jour.</p>
-      <div class="ctas">
-        <a class="btn btn-main" href="#rejoindre">Devenir testeur</a>
-        <a class="btn btn-ghost" href="#concept">Comment ça marche</a>
-      </div>
-      <p class="note">Gratuit · Sans publicité · Sans achat</p>
-    </div>
-    <div class="phone" aria-label="Exemple d'écran : la boucle du jour">
-      <div class="top"><span>Boucle du jour</span><span>avant 23 h 59</span></div>
-      <div class="ring">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <circle cx="60" cy="60" r="52" stroke="#F2F1EC" stroke-width="10" fill="none"/>
-          <circle cx="60" cy="60" r="52" stroke="#9ED9BE" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="98"/>
-        </svg>
-        <div class="val"><b>4,70 km</b><span>sur 6,706 km</span></div>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>23</b><span>jours de suite</span></div>
-        <div class="stat"><b>1</b><span>gel dispo</span></div>
-        <div class="stat"><b>#12</b><span>chez tes amis</span></div>
-      </div>
-      <div class="tag">Encore 2 km : ta série tient bon</div>
-    </div>
+    <a class="btn btn-vert btn-sm" href="#rejoindre">Devenir testeur</a>
   </div>
 </header>
 
+<main id="top">
+
+<!-- HERO -->
+<section class="hero dark">
+  <div class="wrap">
+    <div>
+      <span class="tag"><span class="pulse"></span>Bientôt sur Google Play</span>
+      <h1>
+        <span class="ligne">Un défi par jour.</span>
+        <span class="ligne">Ta distance : <span class="rot" id="rot"><span>5 km</span></span></span>
+        <span class="ligne">Ton classement.</span>
+      </h1>
+      <p class="lead">Chaque jour, de minuit à minuit, tu choisis ta distance. Tu marches, tu trottines ou tu cours, quand tu veux. Et le soir, tu regardes où tu te places.</p>
+      <div class="ctas">
+        <a class="btn btn-vert" href="#rejoindre">Je veux être testeur →</a>
+        <a class="btn btn-ligne" href="#concept">Comment ça marche</a>
+      </div>
+      <div class="chrono"><span class="pulse"></span>Le défi du jour se termine dans <b id="chrono">--:--:--</b></div>
+    </div>
+
+    <div aria-hidden="true">
+      <div class="phone">
+        <div class="ecran">
+          <div class="encoche"></div>
+          <div class="haut">
+            <span class="logo"><svg><use href="#d3"/></svg>DAILYARD</span>
+            <span class="flamme">🔥 23 jours</span>
+          </div>
+          <div class="puces" id="puces"><span>3 km</span><span class="on">5 km</span><span>6,7 km</span><span>10 km</span></div>
+          <div class="anneau">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#E2E0D8" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#3CFF6B" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/></svg>
+            <div class="txt"><b id="fait">0,0</b><small id="sur">sur 5 km</small></div>
+          </div>
+          <div class="mini">
+            <h4>Classement du jour · 5 km</h4>
+            <div class="l"><i>1</i><span class="av" style="background:#FFB86B"></span>Lina_run<em>21:48</em></div>
+            <div class="l"><i>2</i><span class="av" style="background:#9ED9BE"></span>Tom.trail<em>22:15</em></div>
+            <div class="l moi"><i>3</i><span class="av" style="background:#3CFF6B"></span>Toi<em>en cours</em></div>
+          </div>
+          <div class="btn-app">Continuer ma sortie</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bande" aria-hidden="true"><div class="piste" id="piste"></div></div>
+
+<!-- CONCEPT -->
 <section id="concept">
-  <div class="wrap center">
-    <span class="eyebrow">Le concept</span>
-    <h2>Simple comme une balade quotidienne</h2>
-    <p class="lead">Chaque jour, une seule mission : boucler 6,706 km avant minuit. Le lendemain, tout recommence. C'est la régularité qui compte, pas la vitesse.</p>
-    <div class="steps" style="text-align:left">
-      <div class="card"><div class="n">1</div><h3>Ouvre l'appli</h3><p>DAILYARD te propose une boucle sur de vraies rues autour de toi. Tu peux la suivre, ou choisir ton propre chemin.</p></div>
-      <div class="card"><div class="n">2</div><h3>Sors quand tu veux</h3><p>Le matin, à la pause déjeuner, le soir… et même en plusieurs fois. Le compteur s'additionne jusqu'à minuit.</p></div>
-      <div class="card"><div class="n">3</div><h3>Fais grandir ta série</h3><p>Chaque boucle validée ajoute un jour à ta série. Un jour difficile ? Ton gel du mois la protège.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="marche" class="walk">
   <div class="wrap">
-    <div>
-      <span class="eyebrow">Ouvert à tous</span>
-      <h2>Même en marchant, ça compte.</h2>
-      <p class="lead">DAILYARD n'est pas réservé aux coureurs. Que tu cours, trottines ou marches d'un bon pas, ta boucle vaut exactement la même chose.</p>
-      <p>Pas besoin d'être sportif, d'avoir une montre GPS ou un plan d'entraînement. Il te faut une paire de baskets, ton téléphone, et l'envie de prendre l'air.</p>
-      <p class="small">La seule règle : bouger dehors, à pied. Tapis de course, vélo et trottinette ne comptent pas.</p>
+    <div class="rv">
+      <span class="tag">Le concept</span>
+      <h2>Simple comme une sortie.<br>Addictif comme un jeu.</h2>
+      <p class="lead">Pas de plan d'entraînement, pas de chrono imposé. Juste une distance à boucler chaque jour, avant minuit. La régularité fait le reste.</p>
     </div>
-    <div class="paces" aria-label="Combien de temps pour une boucle">
-      <div class="pace"><div><b>≈ 1 h 20</b><br><span>en marchant tranquillement (5 km/h)</span></div><span class="ok">Validé</span></div>
-      <div class="pace"><div><b>≈ 58 min</b><br><span>en trottinant (7 km/h)</span></div><span class="ok">Validé</span></div>
-      <div class="pace"><div><b>≈ 40 min</b><br><span>en courant (10 km/h)</span></div><span class="ok">Validé</span></div>
-      <div class="pace"><div><b>3 × 2,3 km</b><br><span>en plusieurs fois dans la journée</span></div><span class="ok">Validé</span></div>
+    <div class="etapes">
+      <div class="etape rv"><span class="n">1</span>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></div>
+        <h3>Choisis ta distance</h3><p>3 km, 5 km, 6,706 km ou 10 km. Tu peux en changer chaque jour, selon ton humeur et ton agenda.</p></div>
+      <div class="etape rv"><span class="n">2</span>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+        <h3>Sors quand tu veux</h3><p>Le matin, à midi ou à 23 h. D'un coup ou en plusieurs fois dans la journée. L'appli additionne tout.</p></div>
+      <div class="etape rv"><span class="n">3</span>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 20V10M12 20V4M18 20v-7"/></svg></div>
+        <h3>Grimpe au classement</h3><p>Ta sortie validée, tu entres dans le classement du jour de ta distance. Et ta série continue.</p></div>
     </div>
   </div>
 </section>
 
-<section class="why">
+<!-- DISTANCES -->
+<section id="distances" style="background:#fff;border-top:1px solid var(--trait);border-bottom:1px solid var(--trait)">
   <div class="wrap">
-    <div class="big">6,706<small> km</small></div>
-    <div>
-      <span class="eyebrow">Pourquoi ce chiffre ?</span>
-      <h2>Un clin d'œil à l'ultra, à ta portée</h2>
-      <p class="lead">6,706 km, c'est la longueur d'une boucle dans un format de course d'ultra-endurance où l'on repart toutes les heures, jusqu'à ce qu'il ne reste qu'une personne.</p>
-      <p>DAILYARD garde l'idée de la boucle qu'on répète, mais à un rythme humain : une par jour, avec 24 heures pour la faire. Pas besoin d'être un athlète pour vivre ta propre aventure, un jour après l'autre.</p>
+    <div class="center rv">
+      <span class="tag">Les distances</span>
+      <h2>À chacun sa distance.</h2>
+      <p class="lead">Débutant, régulier ou mordu : il y a toujours une distance faite pour toi aujourd'hui. Touche-en une pour voir le temps qu'il te faut.</p>
+    </div>
+    <div class="dist-grid rv" id="distGrid" role="radiogroup" aria-label="Choisir une distance"></div>
+    <div class="detail rv" aria-live="polite">
+      <div><h3 id="dNom">5 km, la Classique</h3><p id="dTxt"></p></div>
+      <div class="allures">
+        <div class="allure"><div class="em">🚶</div><b id="tM">1 h 00</b><span>en marchant</span></div>
+        <div class="allure"><div class="em">🏃</div><b id="tT">38 min</b><span>en trottinant</span></div>
+        <div class="allure"><div class="em">⚡</div><b id="tC">27 min</b><span>en courant</span></div>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- CLASSEMENTS -->
+<section id="classements" class="dark">
+  <div class="wrap classe">
+    <div class="rv">
+      <span class="tag">Classements en ligne</span>
+      <h2>Chaque jour, une nouvelle chance de gagner.</h2>
+      <p class="lead">Le classement repart à zéro à minuit. Hier tu étais 40e ? Aujourd'hui, tout est possible.</p>
+      <ul class="points">
+        <li><span class="pt">1</span><div><b>Un classement par distance.</b> <span>Tu te mesures à ceux qui ont choisi le même défi que toi.</span></div></li>
+        <li><span class="pt">2</span><div><b>Des sous-catégories.</b> <span>Femmes, hommes, tranche d'âge, pays, amis : il y a toujours un podium à ta portée.</span></div></li>
+        <li><span class="pt">3</span><div><b>En direct.</b> <span>Suis le classement d'aujourd'hui en temps réel, celui d'hier est définitif.</span></div></li>
+        <li><span class="pt">4</span><div><b>La série avant tout.</b> <span>Le classement des séries récompense ceux qui sortent tous les jours, pas seulement les plus rapides.</span></div></li>
+      </ul>
+    </div>
+    <div class="board rv" aria-label="Exemple de classement">
+      <div class="tete"><b>Aujourd'hui</b><span class="live"><span class="pulse"></span>En direct</span></div>
+      <div class="onglets" id="ongD"></div>
+      <div class="filtres" id="ongF"></div>
+      <ol class="rangs" id="rangs"></ol>
+      <div class="pied">Exemple d'affichage. Les pseudos sont fictifs.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARCHE -->
+<section class="marche">
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag" style="background:rgba(255,255,255,.5)">Pour tout le monde</span>
+      <p class="grand">Même en marchant,<br>ça compte.</p>
+      <p class="lead">DAILYARD n'est pas réservé aux athlètes. Une balade de 3 km avant le dîner valide ton défi autant qu'un 10 km à fond. Le but, c'est de sortir, de prendre l'air et de passer un bon moment.</p>
+    </div>
+    <div class="chiffres">
+      <div class="chiffre rv"><b>0 €</b>Gratuit, sans abonnement et sans publicité.</div>
+      <div class="chiffre rv"><b>24 h</b>pour boucler ta distance, en une ou plusieurs fois.</div>
+      <div class="chiffre rv"><b>1 paire</b>de baskets et ton téléphone. C'est tout.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FONCTIONS -->
 <section id="appli">
-  <div class="wrap center">
-    <span class="eyebrow">Dans l'appli</span>
-    <h2>Tout pour avoir envie d'y retourner demain</h2>
-    <p class="lead">Des petits défis, des amis, un peu de compétition bon enfant. Et toujours la même boucle, qui devient vite un rendez-vous.</p>
-    <div class="grid" style="text-align:left">
-      <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg></div><h3>Ta série</h3><p>Le nombre de jours d'affilée avec une boucle. Regarde-la grandir, et essaie de ne pas la casser.</p></div>
-      <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5 4.9 17.5M9 4l3 2 3-2M9 20l3-2 3 2"/></svg></div><h3>Le gel du mois</h3><p>Un gel gratuit chaque mois protège ta série si tu rates un jour. Malade, crevé, en voyage : tu souffles, ta série t'attend.</p></div>
-      <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2c3.2-.6 6.5 1.6 6.5 5.8"/></svg></div><h3>Courses entre amis</h3><p>Lance une course privée avec un code et vois qui tient le plus longtemps. Ou rejoins une course publique avec d'autres coureurs.</p></div>
-      <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 14l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 16.3l2-.3z"/></svg></div><h3>Le défi du dimanche</h3><p>Chaque dimanche, un petit défi en plus pour pimenter ta boucle. Le gagnant de la semaine choisit l'un des défis suivants.</p></div>
-      <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></div><h3>Des classements</h3><p>Entre amis ou dans le monde, par série ou par boucle la plus rapide, avec des filtres par genre, âge et pays.</p></div>
-      <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3>Ta boucle toute prête</h3><p>Un itinéraire d'environ 7 km sur de vraies rues, à ouvrir dans Google Maps. Tes boucles s'exportent aussi en fichier GPX.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="spirit">
   <div class="wrap">
-    <span class="eyebrow">L'esprit DAILYARD</span>
-    <h2>Le sport, c'est d'abord sortir et se faire du bien</h2>
-    <p class="lead">On n'est pas là pour souffrir ni pour se comparer à des pros. On est là pour prendre l'air, se vider la tête et finir la journée avec le sourire.</p>
-    <div class="vals">
-      <div class="val-c"><h3>Dehors</h3><p>Le soleil, la pluie fine, le quartier qu'on redécouvre. La boucle se fait à l'air libre, jamais sur un tapis.</p></div>
-      <div class="val-c"><h3>Pour tout le monde</h3><p>Coureur confirmé ou marcheur du dimanche : même boucle, même série, même fierté.</p></div>
-      <div class="val-c"><h3>Bonne humeur</h3><p>Des amis qui s'encouragent, des défis un peu fous, et de la compétition qui reste amicale.</p></div>
-      <div class="val-c"><h3>À ton écoute</h3><p>Blessé ou malade ? On ne force jamais. Le gel est là pour ça, et ta série t'attendra.</p></div>
+    <div class="rv">
+      <span class="tag">Dans l'appli</span>
+      <h2>Tout pour tenir dans la durée.</h2>
+    </div>
+    <div class="fonctions">
+      <div class="fn large rv"><span class="gros">🔥</span><h3>Ta série</h3><p>Chaque jour validé fait grandir ta série. Combien de jours d'affilée peux-tu tenir ? C'est le vrai défi de DAILYARD.</p></div>
+      <div class="fn rv"><span class="em">🧊</span><h3>Le gel du mois</h3><p>Un jour sans ? Un gel par mois protège ta série, posé automatiquement.</p></div>
+      <div class="fn rv"><span class="em">🤝</span><h3>Courses entre amis</h3><p>Crée une course privée, partage le code et voyez qui tient le plus longtemps.</p></div>
+      <div class="fn rv"><span class="em">☀️</span><h3>Le défi du dimanche</h3><p>Chaque dimanche, un défi surprise. Les 3 premiers sont les gagnants de la semaine.</p></div>
+      <div class="fn rv"><span class="em">🗺️</span><h3>Itinéraire prêt</h3><p>Pas d'idée de parcours ? L'appli te propose une boucle près de chez toi, à ouvrir dans Google Maps.</p></div>
+      <div class="fn rv"><span class="em">🎁</span><h3>Parrainage</h3><p>Invite 5 amis avec ton code et gagne un gel Joker, gardé aussi longtemps que tu veux.</p></div>
+      <div class="fn rv"><span class="em">🔒</span><h3>Tes données, tes règles</h3><p>Profil privé par défaut. Allure, heure et tracé restent cachés tant que tu ne décides pas de les montrer.</p></div>
+      <div class="fn rv"><span class="em">📤</span><h3>Compatible Strava</h3><p>Exporte ta sortie en fichier GPX et ajoute-la à ton historique Strava en quelques clics.</p></div>
     </div>
   </div>
 </section>
 
+<!-- ESPRIT -->
+<section class="dark">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="tag">L'esprit DAILYARD</span>
+      <h2>Le sport, c'est d'abord<br><span class="vert">de la bonne humeur.</span></h2>
+    </div>
+    <div class="esprit">
+      <div class="valeur rv"><h3>Dehors</h3><p>Moins d'écran, plus d'air. L'appli te donne une raison de sortir chaque jour.</p></div>
+      <div class="valeur rv"><h3>Ouvert à tous</h3><p>Tous les âges, tous les niveaux, toutes les allures. Personne n'est trop lent.</p></div>
+      <div class="valeur rv"><h3>Bonne ambiance</h3><p>On s'encourage, on se défie entre amis, on rigole. Pas de jugement.</p></div>
+      <div class="valeur rv"><h3>Sans forcer</h3><p>Malade ou blessé ? On se repose. Le gel est là pour ça. Ta santé passe avant ta série.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
 <section id="faq">
   <div class="wrap">
-    <div class="center">
-      <span class="eyebrow">Questions</span>
-      <h2>Tu te demandes peut-être…</h2>
-    </div>
-    <div class="faq">
-      <details><summary>C'est vraiment gratuit ?</summary><p>Oui. DAILYARD est gratuit, sans publicité et sans achat dans l'appli.</p></details>
-      <details><summary>Je ne cours pas. Je peux quand même participer ?</summary><p>Bien sûr ! La marche compte exactement comme la course. Compte environ 1 h 20 à pied pour une boucle complète, que tu peux faire en plusieurs fois.</p></details>
-      <details><summary>Et si je n'ai pas le temps de tout faire d'un coup ?</summary><p>Aucun souci : tu peux découper ta boucle dans la journée. Un bout le matin, un bout le soir, tant que le total atteint 6,706 km avant minuit.</p></details>
-      <details><summary>Que se passe-t-il si je rate un jour ?</summary><p>Ton gel du mois protège automatiquement ta série. Et si tu invites des amis, tu peux gagner des gels en plus.</p></details>
-      <details><summary>Le tapis de course compte ?</summary><p>Non. DAILYARD est fait pour te faire sortir : la boucle se fait dehors, à pied, en courant ou en marchant.</p></details>
-      <details><summary>Faut-il une montre GPS ?</summary><p>Non, ton téléphone suffit. L'appli mesure ta boucle avec son GPS, même écran éteint.</p></details>
-      <details><summary>À partir de quel âge ?</summary><p>DAILYARD est ouvert à partir de 15 ans.</p></details>
-      <details><summary>Qu'est-ce que vous faites de ma position ?</summary><p>Elle ne sert qu'à mesurer ta boucle, pendant que tu utilises l'appli. Le départ et l'arrivée de tes boucles sont masqués pour les autres, et tes données ne sont jamais vendues. Tout est détaillé dans la <a href="confidentialite/">politique de confidentialité</a>.</p></details>
-      <details><summary>Quand est-ce que l'appli sort ?</summary><p>Une phase de test sur Google Play commence en décembre, et le lancement public est prévu début 2027. La version iPhone viendra ensuite.</p></details>
+    <div class="center rv"><span class="tag">Questions</span><h2>Tu te demandes…</h2></div>
+    <div class="faq rv">
+      <details><summary>C'est vraiment gratuit ?</summary><p>Oui. DAILYARD est gratuit, sans abonnement et sans publicité.</p></details>
+      <details><summary>Je peux changer de distance tous les jours ?</summary><p>Oui. Chaque jour, tu choisis la distance qui te va. Ta série continue tant que tu valides un défi par jour, quelle que soit la distance.</p></details>
+      <details><summary>La marche compte vraiment ?</summary><p>Oui, à 100 %. Il n'y a pas de temps maximum : tant que la distance est faite avant minuit, le défi est validé.</p></details>
+      <details><summary>Je peux faire ma distance en plusieurs fois ?</summary><p>Oui. Un bout le matin, un bout le soir : l'appli additionne tes sorties de la journée.</p></details>
+      <details><summary>Et si je rate un jour ?</summary><p>Le gel du mois protège automatiquement ta série une fois par mois. Les gels Joker du parrainage prennent le relais si besoin.</p></details>
+      <details><summary>Le tapis de course est accepté ?</summary><p>Non. DAILYARD utilise le GPS pour valider ta distance : il faut sortir dehors. C'est un peu le principe !</p></details>
+      <details><summary>À partir de quel âge ?</summary><p>L'appli est ouverte à partir de 15 ans.</p></details>
+      <details><summary>Que deviennent mes données ?</summary><p>Ton profil est privé par défaut. Ton allure, ton heure de sortie et ton tracé sont cachés tant que tu ne choisis pas de les montrer, et une zone autour de ton départ est toujours masquée. Tout est expliqué dans la <a href="/confidentialite/">politique de confidentialité</a>.</p></details>
+      <details><summary>Quand sort l'appli ?</summary><p>D'abord sur Android, en test fermé, puis pour tout le monde début 2027. L'iPhone suivra. Inscris-toi comme testeur pour l'essayer en avant-première.</p></details>
     </div>
   </div>
 </section>
 
-<section id="rejoindre" class="final">
-  <div class="wrap center">
-    <h2>Envie de faire partie des premiers ?</h2>
-    <p class="lead">On cherche des testeurs sur Android pour essayer DAILYARD avant tout le monde, pendant deux semaines. Coureurs, marcheurs, débutants : tout le monde est bienvenu.</p>
+<!-- APPEL FINAL -->
+<section class="final dark center" id="rejoindre">
+  <div class="wrap rv">
+    <svg class="grandlogo" aria-hidden="true"><use href="#d3"/></svg>
+    <h2>Ta première sortie<br><span class="vert">commence ce soir.</span></h2>
+    <p class="lead">On cherche nos premiers testeurs sur Android. Envoie-nous un message, et tu fais partie de l'aventure dès le début.</p>
     <div class="ctas">
-      <a class="btn btn-main" href="mailto:dailyard.running@gmail.com?subject=Je%20veux%20%C3%AAtre%20testeur%20DAILYARD">Je veux être testeur</a>
-      <a class="btn btn-ghost" href="https://www.instagram.com/dailyard/" rel="noopener">Instagram @dailyard</a>
-      <a class="btn btn-ghost" href="https://www.tiktok.com/@daily.yard.app" rel="noopener">TikTok @daily.yard.app</a>
+      <a class="btn btn-vert" href="mailto:dailyard.running@gmail.com?subject=Je%20veux%20%C3%AAtre%20testeur%20DAILYARD">Je veux être testeur →</a>
+      <a class="btn btn-ligne" href="https://www.instagram.com/dailyard/" rel="noopener">Instagram</a>
+      <a class="btn btn-ligne" href="https://www.tiktok.com/@daily.yard.app" rel="noopener">TikTok</a>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
     <div>
-      <a class="logo" href="#"><i>D</i>DAILYARD</a>
-      <p style="margin-top:12px">Une boucle par jour, avant minuit.<br>Ce n'est pas un dispositif médical : DAILYARD est fait pour le bien-être et le plaisir de bouger.</p>
+      <a class="logo" href="#top"><svg aria-hidden="true"><use href="#d3"/></svg>DAILYARD</a>
+      <p>Un défi par jour. Ta distance. Ton classement.</p>
     </div>
     <div>
       <h4>Contact</h4>
       <ul>
         <li><a href="mailto:dailyard.running@gmail.com">dailyard.running@gmail.com</a></li>
-        <li><a href="https://www.instagram.com/dailyard/" rel="noopener">Instagram</a></li>
-        <li><a href="https://www.tiktok.com/@daily.yard.app" rel="noopener">TikTok</a></li>
+        <li><a href="https://www.instagram.com/dailyard/" rel="noopener">Instagram @dailyard</a></li>
+        <li><a href="https://www.tiktok.com/@daily.yard.app" rel="noopener">TikTok @daily.yard.app</a></li>
       </ul>
     </div>
     <div>
       <h4>Informations légales</h4>
       <ul>
-        <li><a href="cgu/">Conditions générales d'utilisation</a></li>
-        <li><a href="charte/">Charte de la communauté</a></li>
-        <li><a href="confidentialite/">Politique de confidentialité</a></li>
-        <li><a href="mentions-legales/">Mentions légales</a></li>
-        <li><a href="suppression/">Supprimer mon compte</a></li>
+        <li><a href="/cgu/">Conditions d'utilisation</a></li>
+        <li><a href="/charte/">Charte de la communauté</a></li>
+        <li><a href="/confidentialite/">Politique de confidentialité</a></li>
+        <li><a href="/mentions-legales/">Mentions légales</a></li>
+        <li><a href="/suppression/">Supprimer mon compte</a></li>
       </ul>
     </div>
+    <div class="bas">© 2026 DAILYARD · DAILYARD n'est pas un dispositif médical. Écoute ton corps et demande l'avis d'un médecin en cas de doute.</div>
   </div>
 </footer>
 
+<script>
+(function(){
+  /* Les distances proposées : à modifier ici si elles changent */
+  var D=[
+    {km:3,  aff:"3",     nom:"la Balade",   pour:"Pour reprendre ou marcher", txt:"Idéale pour commencer, reprendre en douceur ou marcher après le travail. Courte, mais elle compte autant que les autres pour ta série."},
+    {km:5,  aff:"5",     nom:"la Classique",pour:"Le bon équilibre",          txt:"La distance que tout le monde connaît. Assez longue pour se dépenser, assez courte pour la caser dans n'importe quelle journée."},
+    {km:6.706,aff:"6,706",nom:"la Yard",    pour:"La signature DAILYARD",     txt:"Un clin d'œil aux formats d'ultra-endurance où l'on boucle 6,706 km encore et encore. Ici, une seule fois par jour, à ton rythme.", badge:"Signature"},
+    {km:10, aff:"10",    nom:"la Costaude", pour:"Pour les mordus",           txt:"Pour ceux qui veulent un vrai défi chaque jour. Le classement du 10 km, c'est le terrain des plus réguliers."}
+  ];
+  function fmt(h){var m=Math.round(h*60);if(m<60)return m+" min";var hh=Math.floor(m/60),mm=m%60;return hh+" h "+(mm<10?"0":"")+mm;}
+
+  /* Mot qui tourne dans le titre */
+  var rot=document.getElementById("rot"),mots=["3 km","5 km","6,706 km","10 km"],ir=1;
+  setInterval(function(){ir=(ir+1)%mots.length;rot.innerHTML="<span>"+mots[ir]+"</span>";},2200);
+
+  /* Compte à rebours jusqu'à minuit */
+  var ch=document.getElementById("chrono");
+  function tic(){var n=new Date(),f=new Date(n);f.setHours(24,0,0,0);var s=Math.floor((f-n)/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;ch.textContent=[h,m,x].map(function(v){return(v<10?"0":"")+v}).join(":");}
+  tic();setInterval(tic,1000);
+
+  /* Bandeau défilant */
+  var mb=["Marche","Trottine","Cours","3 km","5 km","6,706 km","10 km","Avant minuit","Chaque jour","Classement du jour"],t="";
+  for(var k=0;k<2;k++)mb.forEach(function(w){t+="<span>"+w+"</span>";});
+  document.getElementById("piste").innerHTML=t;
+
+  /* Téléphone animé */
+  var puces=document.querySelectorAll("#puces span"),arc=document.getElementById("arc"),fait=document.getElementById("fait"),sur=document.getElementById("sur"),ip=1;
+  function phone(){puces.forEach(function(p,j){p.classList.toggle("on",j===ip)});var d=D[ip],pr=.35+Math.random()*.5,v=d.km*pr;arc.style.strokeDashoffset=326.7*(1-pr);fait.textContent=v.toFixed(1).replace(".",",");sur.textContent="sur "+d.aff+" km";document.querySelector(".mini h4").textContent="Classement du jour · "+d.aff+" km";}
+  setTimeout(phone,400);setInterval(function(){ip=(ip+1)%4;phone();},3800);
+
+  /* Choix de la distance */
+  var grid=document.getElementById("distGrid"),sel=1;
+  D.forEach(function(d,j){var b=document.createElement("button");b.className="dist";b.setAttribute("role","radio");b.innerHTML=(d.badge?'<span class="badge">'+d.badge+'</span>':'')+'<div class="km">'+d.aff+'<small>km</small></div><span class="nom">'+d.nom.charAt(0).toUpperCase()+d.nom.slice(1)+'</span><span class="pour">'+d.pour+'</span>';b.onclick=function(){sel=j;majD();};grid.appendChild(b);});
+  function majD(){var d=D[sel];grid.querySelectorAll(".dist").forEach(function(b,j){b.classList.toggle("on",j===sel);b.setAttribute("aria-checked",j===sel)});document.getElementById("dNom").textContent=d.aff+" km, "+d.nom;document.getElementById("dTxt").textContent=d.txt;document.getElementById("tM").textContent=fmt(d.km/5);document.getElementById("tT").textContent=fmt(d.km/8);document.getElementById("tC").textContent=fmt(d.km/11);}
+  majD();
+
+  /* Classement de démonstration */
+  var noms=[["Lina_run","Marseille","F"],["Tom.trail","Lyon","H"],["Sacha42","Aix","F"],["Mehdi_go","Nice","H"],["Jeanne.m","Paris","F"],["Lucas_7","Toulon","H"],["Inès.runs","Bordeaux","F"],["Hugo.k","Lille","H"],["Chloé_b","Nantes","F"]];
+  var cols=["#FFB86B","#9ED9BE","#B9A6F5","#FF8FA3","#8FD3FF","#FFE07A","#C6F432","#F5B7E1","#A3E4D7"];
+  var fil=["Monde","Amis","Femmes","Hommes","18-24 ans","France"],fd=0,ff=0;
+  var ongD=document.getElementById("ongD"),ongF=document.getElementById("ongF"),rangs=document.getElementById("rangs");
+  D.forEach(function(d,j){var b=document.createElement("button");b.textContent=d.aff+" km";b.onclick=function(){fd=j;board();};ongD.appendChild(b);});
+  var bs=document.createElement("button");bs.textContent="🔥 Séries";bs.onclick=function(){fd=4;board();};ongD.appendChild(bs);
+  fil.forEach(function(f,j){var b=document.createElement("button");b.textContent=f;b.onclick=function(){ff=j;board();};ongF.appendChild(b);});
+  function seed(n){var x=Math.sin(n)*10000;return x-Math.floor(x);}
+  function board(){
+    ongD.querySelectorAll("button").forEach(function(b,j){b.classList.toggle("on",j===fd)});
+    ongF.querySelectorAll("button").forEach(function(b,j){b.classList.toggle("on",j===ff)});
+    var l=noms.map(function(n,i){return{n:n,c:cols[i],s:seed(i*7+fd*13+ff*31+1)};});
+    if(ff===2)l=l.filter(function(o){return o.n[2]==="F"});
+    if(ff===3)l=l.filter(function(o){return o.n[2]==="H"});
+    l.sort(function(a,b){return a.s-b.s});l=l.slice(0,5);
+    var h="";l.forEach(function(o,i){var val;
+      if(fd===4){val=(180-i*23-Math.floor(o.s*9))+" j";}
+      else{var km=D[fd].km,pace=3.4+i*.18+o.s*.15,min=km*pace;val=Math.floor(min)+":"+("0"+Math.round((min%1)*60)).slice(-2);}
+      h+='<li style="animation-delay:'+(i*60)+'ms"><span class="r">'+(i+1)+'</span><span class="av" style="background:'+o.c+'">'+o.n[0].charAt(0)+'</span><span class="nm">'+o.n[0]+'<small>'+o.n[1]+'</small></span><span class="t">'+val+'</span></li>';});
+    h+='<li class="moi" style="animation-delay:320ms"><span class="r">'+(fd===4?18:27)+'</span><span class="av" style="background:#3CFF6B">T</span><span class="nm">Toi<small>Et demain, plus haut ?</small></span><span class="t">'+(fd===4?"23 j":"en cours")+'</span></li>';
+    rangs.innerHTML=h;}
+  board();
+
+  /* Barre du haut et apparitions */
+  var nav=document.getElementById("nav");
+  function sc(){nav.classList.toggle("solid",window.scrollY>30);}
+  window.addEventListener("scroll",sc,{passive:true});sc();
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("vu");io.unobserve(x.target);}})},{threshold:.12});document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});}
+  else document.querySelectorAll(".rv").forEach(function(el){el.classList.add("vu")});
+})();
+</script>
 </body>
 </html>
