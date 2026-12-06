@@ -124,16 +124,15 @@ section{padding:110px 0;position:relative}
 
 /* Choix de la distance */
 .dist-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px}
-.dist{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--trait);background:#fff;border-radius:var(--r);padding:24px 20px;transition:all .25s;position:relative}
-.dist:hover{border-color:var(--encre);transform:translateY(-3px)}
+.dist{all:unset;box-sizing:border-box;cursor:pointer;border-radius:var(--r);padding:22px 20px;transition:transform .25s,box-shadow .25s;position:relative;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--creme);background:var(--nuit) center/cover;box-shadow:0 20px 40px -24px rgba(20,17,12,.6)}
+.dist:hover{transform:translateY(-4px)}
 .dist:focus-visible{outline:3px solid var(--menthe);outline-offset:2px}
 .dist .km{font-size:clamp(34px,4vw,46px);font-weight:900;letter-spacing:-.04em;line-height:1}
 .dist .km small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:3px}
 .dist .nom{display:block;margin-top:10px;font-weight:700}
-.dist .pour{display:block;color:var(--second);font-size:14px}
+.dist .pour{display:block;color:#D8CFBC;font-size:14px}
 .dist .badge{position:absolute;top:-11px;right:14px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--vert);color:var(--nuit);padding:4px 8px;border-radius:999px}
-.dist.on{background:var(--nuit);color:var(--creme);border-color:var(--nuit);box-shadow:0 24px 50px -20px rgba(20,17,12,.55)}
-.dist.on .pour{color:#A9A08E}
+.dist.on{box-shadow:0 0 0 3px var(--vert),0 28px 50px -20px rgba(20,17,12,.7);transform:translateY(-4px)}
 .dist.on .km{color:var(--vert)}
 .detail{margin-top:18px;background:var(--surface);border-radius:var(--r);padding:30px;display:grid;grid-template-columns:1.1fr 1.9fr;gap:30px;align-items:center}
 .detail h3{font-size:26px}
@@ -233,6 +232,19 @@ footer a:hover{color:var(--creme);text-decoration:underline}
 footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-top:22px;margin-top:10px;font-size:13px;color:#7D7565}
 @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
 
+/* Photos */
+.hero .photo{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1603455778956-d71832eafa4e?auto=format&fit=crop&w=1800&q=70") center 40%/cover;opacity:.5}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(90deg,var(--nuit) 0%,rgba(20,17,12,.92) 38%,rgba(20,17,12,.55) 70%,rgba(20,17,12,.75) 100%),linear-gradient(0deg,var(--nuit) 0%,transparent 30%)}
+.etape .vis{display:block;width:calc(100% + 56px);height:190px;object-fit:cover;margin:-30px -28px 0}
+.etape .ico{margin-top:-24px;border:3px solid #fff;z-index:1}
+.etape .n{color:#fff;z-index:1;text-shadow:0 2px 20px rgba(0,0,0,.35);opacity:.9}
+.galerie{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;margin-top:46px}
+.galerie img{width:100%;height:320px;object-fit:cover;border-radius:var(--r);display:block;box-shadow:0 30px 60px -30px rgba(30,58,46,.6)}
+@media(max-width:760px){.galerie{grid-template-columns:1fr 1fr}.galerie img{height:200px}.galerie img:first-child{grid-column:1/-1;height:240px}}
+.photo-band{background:linear-gradient(rgba(20,17,12,.80),rgba(20,17,12,.93)),url("https://images.unsplash.com/photo-1645238426817-8c3e7d1396cf?auto=format&fit=crop&w=1800&q=70") center/cover}
+.final.photo-band{background:linear-gradient(rgba(20,17,12,.78),rgba(20,17,12,.94)),url("https://images.unsplash.com/photo-1758922769578-68c5ba000d87?auto=format&fit=crop&w=1800&q=70") center 60%/cover}
+.credit{font-size:12px;color:#7D7565}
+
 /* Apparition au défilement */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.vu{opacity:1;transform:none}
@@ -269,6 +281,7 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
 
 <!-- HERO -->
 <section class="hero dark">
+  <div class="photo" aria-hidden="true"></div><div class="voile" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <span class="tag"><span class="pulse"></span>Bientôt sur Google Play</span>
@@ -322,13 +335,13 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
       <p class="lead">Pas de plan d'entraînement, pas de chrono imposé. Juste une distance à boucler chaque jour, avant minuit. La régularité fait le reste.</p>
     </div>
     <div class="etapes">
-      <div class="etape rv"><span class="n">1</span>
+      <div class="etape rv"><span class="n">1</span><img class="vis" loading="lazy" src="https://images.unsplash.com/photo-1580058572462-98e2c0e0e2f0?auto=format&fit=crop&w=700&q=70" alt="Baskets sur un sentier de terre">
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></div>
         <h3>Choisis ta distance</h3><p>3 km, 5 km, 6,706 km ou 10 km. Tu peux en changer chaque jour, selon ton humeur et ton agenda.</p></div>
-      <div class="etape rv"><span class="n">2</span>
+      <div class="etape rv"><span class="n">2</span><img class="vis" loading="lazy" src="https://images.unsplash.com/photo-1691605085147-646fd8059b6d?auto=format&fit=crop&w=700&q=70" alt="Deux personnes marchant dans un parc">
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
         <h3>Sors quand tu veux</h3><p>Le matin, à midi ou à 23 h. D'un coup ou en plusieurs fois dans la journée. L'appli additionne tout.</p></div>
-      <div class="etape rv"><span class="n">3</span>
+      <div class="etape rv"><span class="n">3</span><img class="vis" loading="lazy" src="https://images.unsplash.com/photo-1769284331730-9955c15e7dac?auto=format&fit=crop&w=700&q=70" alt="Groupe de coureurs sur une promenade">
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 20V10M12 20V4M18 20v-7"/></svg></div>
         <h3>Grimpe au classement</h3><p>Ta sortie validée, tu entres dans le classement du jour de ta distance. Et ta série continue.</p></div>
     </div>
@@ -387,6 +400,11 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
       <p class="grand">Même en marchant,<br>ça compte.</p>
       <p class="lead">DAILYARD n'est pas réservé aux athlètes. Une balade de 3 km avant le dîner valide ton défi autant qu'un 10 km à fond. Le but, c'est de sortir, de prendre l'air et de passer un bon moment.</p>
     </div>
+    <div class="galerie">
+      <img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1597120590849-a1d5a743d155?auto=format&fit=crop&w=1000&q=70" alt="Groupe d'amis marchant sur un chemin en forêt">
+      <img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1606474226448-4aa808468efc?auto=format&fit=crop&w=700&q=70" alt="Famille en balade sur un sentier forestier">
+      <img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1487956382158-bb926046304a?auto=format&fit=crop&w=700&q=70" alt="Personne marchant sur l'herbe">
+    </div>
     <div class="chiffres">
       <div class="chiffre rv"><b>0 €</b>Gratuit, sans abonnement et sans publicité.</div>
       <div class="chiffre rv"><b>24 h</b>pour boucler ta distance, en une ou plusieurs fois.</div>
@@ -416,7 +434,7 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
 </section>
 
 <!-- ESPRIT -->
-<section class="dark">
+<section class="dark photo-band">
   <div class="wrap">
     <div class="center rv">
       <span class="tag">L'esprit DAILYARD</span>
@@ -450,7 +468,7 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
 </section>
 
 <!-- APPEL FINAL -->
-<section class="final dark center" id="rejoindre">
+<section class="final dark center photo-band" id="rejoindre">
   <div class="wrap rv">
     <svg class="grandlogo" aria-hidden="true"><use href="#d3"/></svg>
     <h2>Ta première sortie<br><span class="vert">commence ce soir.</span></h2>
@@ -489,7 +507,7 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
         <li><a href="/suppression/">Supprimer mon compte</a></li>
       </ul>
     </div>
-    <div class="bas">© 2026 DAILYARD · DAILYARD n'est pas un dispositif médical. Écoute ton corps et demande l'avis d'un médecin en cas de doute.</div>
+    <div class="bas">© 2026 DAILYARD · DAILYARD n'est pas un dispositif médical. Écoute ton corps et demande l'avis d'un médecin en cas de doute.<br><span class="credit">Photos : <a href="https://unsplash.com" rel="noopener">Unsplash</a>, sous licence Unsplash (usage libre et gratuit).</span></div>
   </div>
 </footer>
 
@@ -497,10 +515,10 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
 (function(){
   /* Les distances proposées : à modifier ici si elles changent */
   var D=[
-    {km:3,  aff:"3",     nom:"la Balade",   pour:"Pour reprendre ou marcher", txt:"Idéale pour commencer, reprendre en douceur ou marcher après le travail. Courte, mais elle compte autant que les autres pour ta série."},
-    {km:5,  aff:"5",     nom:"la Classique",pour:"Le bon équilibre",          txt:"La distance que tout le monde connaît. Assez longue pour se dépenser, assez courte pour la caser dans n'importe quelle journée."},
-    {km:6.706,aff:"6,706",nom:"la Yard",    pour:"La signature DAILYARD",     txt:"Un clin d'œil aux formats d'ultra-endurance où l'on boucle 6,706 km encore et encore. Ici, une seule fois par jour, à ton rythme.", badge:"Signature"},
-    {km:10, aff:"10",    nom:"la Costaude", pour:"Pour les mordus",           txt:"Pour ceux qui veulent un vrai défi chaque jour. Le classement du 10 km, c'est le terrain des plus réguliers."}
+    {img:"1558724041-f4de24818f17",km:3,  aff:"3",     nom:"la Balade",   pour:"Pour reprendre ou marcher", txt:"Idéale pour commencer, reprendre en douceur ou marcher après le travail. Courte, mais elle compte autant que les autres pour ta série."},
+    {img:"1504025468847-0e438279542c",km:5,  aff:"5",     nom:"la Classique",pour:"Le bon équilibre",          txt:"La distance que tout le monde connaît. Assez longue pour se dépenser, assez courte pour la caser dans n'importe quelle journée."},
+    {img:"1699959381686-2bb76f9a64c7",km:6.706,aff:"6,706",nom:"la Yard",    pour:"La signature DAILYARD",     txt:"Un clin d'œil aux formats d'ultra-endurance où l'on boucle 6,706 km encore et encore. Ici, une seule fois par jour, à ton rythme.", badge:"Signature"},
+    {img:"1696964904681-7ae16f82ceef",km:10, aff:"10",    nom:"la Costaude", pour:"Pour les mordus",           txt:"Pour ceux qui veulent un vrai défi chaque jour. Le classement du 10 km, c'est le terrain des plus réguliers."}
   ];
   function fmt(h){var m=Math.round(h*60);if(m<60)return m+" min";var hh=Math.floor(m/60),mm=m%60;return hh+" h "+(mm<10?"0":"")+mm;}
 
@@ -525,7 +543,7 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
 
   /* Choix de la distance */
   var grid=document.getElementById("distGrid"),sel=1;
-  D.forEach(function(d,j){var b=document.createElement("button");b.className="dist";b.setAttribute("role","radio");b.innerHTML=(d.badge?'<span class="badge">'+d.badge+'</span>':'')+'<div class="km">'+d.aff+'<small>km</small></div><span class="nom">'+d.nom.charAt(0).toUpperCase()+d.nom.slice(1)+'</span><span class="pour">'+d.pour+'</span>';b.onclick=function(){sel=j;majD();};grid.appendChild(b);});
+  D.forEach(function(d,j){var b=document.createElement("button");b.className="dist";b.style.backgroundImage="linear-gradient(to top,rgba(20,17,12,.95) 15%,rgba(20,17,12,.2) 75%),url(https://images.unsplash.com/photo-"+d.img+"?auto=format&fit=crop&w=600&q=70)";b.setAttribute("role","radio");b.innerHTML=(d.badge?'<span class="badge">'+d.badge+'</span>':'')+'<div class="km">'+d.aff+'<small>km</small></div><span class="nom">'+d.nom.charAt(0).toUpperCase()+d.nom.slice(1)+'</span><span class="pour">'+d.pour+'</span>';b.onclick=function(){sel=j;majD();};grid.appendChild(b);});
   function majD(){var d=D[sel];grid.querySelectorAll(".dist").forEach(function(b,j){b.classList.toggle("on",j===sel);b.setAttribute("aria-checked",j===sel)});document.getElementById("dNom").textContent=d.aff+" km, "+d.nom;document.getElementById("dTxt").textContent=d.txt;document.getElementById("tM").textContent=fmt(d.km/5);document.getElementById("tT").textContent=fmt(d.km/8);document.getElementById("tC").textContent=fmt(d.km/11);}
   majD();
 
