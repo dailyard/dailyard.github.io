@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DAILYARD — Un défi par jour. Ta distance. Ton classement.</title>
-<meta name="description" content="DAILYARD : chaque jour, de minuit à minuit, choisis ta distance de 1 à 10 km, marche ou cours, et grimpe dans le classement du jour. Gratuit, ouvert à tous.">
+<meta name="description" content="DAILYARD : choisis ta distance du mois, de 1 à 10 km, boucle-la chaque jour avant minuit en marchant ou en courant, et grimpe dans le classement du jour. Gratuit, ouvert à tous.">
 <meta name="theme-color" content="#14110C">
 <meta property="og:title" content="DAILYARD — Un défi par jour">
 <meta property="og:description" content="Choisis ta distance, sors avant minuit, grimpe au classement du jour. En marchant aussi, ça compte.">
@@ -362,8 +362,8 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
         <span class="ligne">Ta distance.</span>
         <span class="ligne vert">Ton classement.</span>
       </h1>
-      <p class="lead">Chaque jour, de minuit à minuit, tu choisis ta distance. Tu marches, tu trottines ou tu cours, quand tu veux. Et le soir, tu regardes où tu te places.</p>
-      <div class="choix"><span>1 km</span><span>2 km</span><span>3 km</span><span>5 km</span><span class="sig">6,706 km</span><span>10 km</span><small>au choix, chaque jour</small></div>
+      <p class="lead">Tu choisis ta distance pour le mois. Chaque jour, de minuit à minuit, tu la boucles : en marchant, en trottinant ou en courant. Et le soir, tu regardes où tu te places.</p>
+      <div class="choix"><span>1 km</span><span>2 km</span><span>3 km</span><span>5 km</span><span class="sig">6,706 km</span><span>10 km</span><small>une distance par mois</small></div>
       <div class="ctas">
         <a class="btn btn-vert" href="#rejoindre">Je veux être testeur →</a>
         <a class="btn btn-ligne" href="#concept">Comment ça marche</a>
@@ -411,7 +411,7 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
     <div class="etapes">
       <div class="etape rv"><span class="n">1</span><img class="vis" loading="lazy" src="https://images.unsplash.com/photo-1580058572462-98e2c0e0e2f0?auto=format&fit=crop&w=700&q=70" alt="Baskets sur un sentier de terre">
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12h16M12 4v16"/></svg></div>
-        <h3>Choisis ta distance</h3><p>De 1 à 10 km : 1, 2, 3, 5, 6,706 ou 10 km. Tu peux en changer chaque jour, selon ton humeur et ton agenda.</p></div>
+        <h3>Choisis ta distance</h3><p>1, 2, 3, 5, 6,706 ou 10 km. Tu la gardes tout le mois, et le mois suivant tu peux monter d'un cran.</p></div>
       <div class="etape rv"><span class="n">2</span><img class="vis" loading="lazy" src="https://images.unsplash.com/photo-1513593771513-7b58b6c4af38?auto=format&fit=crop&w=700&q=70" alt="Deux personnes au coucher du soleil">
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
         <h3>Sors quand tu veux</h3><p>Le matin, à midi ou à 23 h. D'un coup ou en plusieurs fois dans la journée. L'appli additionne tout.</p></div>
@@ -428,7 +428,7 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
     <div class="center rv">
       <span class="tag">Les distances</span>
       <h2>À chacun sa distance.</h2>
-      <p class="lead">Débutant, régulier ou mordu : il y a toujours une distance faite pour toi aujourd'hui. Touche-en une pour voir le temps qu'il te faut.</p>
+      <p class="lead">Débutant, régulier ou mordu : il y a forcément une distance faite pour toi. Tu la choisis pour un mois. Touche-en une pour voir le temps qu'il te faut chaque jour.</p>
     </div>
     <div class="dist-grid rv" id="distGrid" role="radiogroup" aria-label="Choisir une distance"></div>
     <div class="detail rv" aria-live="polite">
@@ -455,16 +455,16 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
         <div class="phone" aria-hidden="true"><div class="ecran">
           <div class="encoche"></div>
           <div class="haut"><span class="logo"><svg><use href="#d3"/></svg>DAILYARD</span><span class="flamme">🔥 24</span></div>
-          <div class="s-titre">Ton défi du jour</div><div class="s-sous">Dimanche · fin à minuit</div>
+          <div class="s-titre">Ta distance du mois</div><div class="s-sous">Décembre · la même chaque jour</div>
           <div class="opt"><i></i><b>1 km</b><span>La Mini</span></div>
           <div class="opt"><i></i><b>2 km</b><span>La Découverte</span></div>
           <div class="opt"><i></i><b>3 km</b><span>La Balade</span></div>
           <div class="opt"><i></i><b>5 km</b><span>La Classique</span></div>
           <div class="opt on"><i></i><b>6,706 km</b><span>La Yard</span></div>
           <div class="opt"><i></i><b>10 km</b><span>La Costaude</span></div>
-          <div class="go">C'est parti</div>
+          <div class="go">Valider pour décembre</div>
         </div></div>
-        <figcaption><b>1. Choisis</b><span>Ta distance du jour, en un geste.</span></figcaption>
+        <figcaption><b>1. Choisis</b><span>Ta distance du mois, en un geste.</span></figcaption>
       </figure>
       <figure class="rv">
         <div class="phone" aria-hidden="true"><div class="ecran">
@@ -523,13 +523,13 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
     <div class="rv">
       <span class="tag">24 heures pour sortir</span>
       <h2>Il y a toujours un moment<br>pour ta sortie.</h2>
-      <p class="lead">Le défi dure de minuit à minuit. Avant le travail, à la pause ou tard le soir : c'est toi qui choisis.</p>
+      <p class="lead">Ta distance est fixée pour le mois. Le moment, tu le choisis chaque jour : avant le travail, à la pause ou tard le soir.</p>
     </div>
     <div class="journee">
       <article class="moment rv" style="background-image:url(https://images.unsplash.com/photo-1477332552946-cfb384aeaf1c?auto=format&fit=crop&w=700&q=70)"><span class="km">5 km</span><div class="h"><small>Le matin</small>07:10</div><h3>Avant le travail</h3><p>5 km pour se réveiller. Le café a meilleur goût après.</p></article>
       <article class="moment rv" style="background-image:url(https://images.unsplash.com/photo-1691605085147-646fd8059b6d?auto=format&fit=crop&w=700&q=70)"><span class="km">3 km</span><div class="h"><small>Le midi</small>12:30</div><h3>Pause déjeuner</h3><p>3 km à pied autour du bureau. Défi validé, série +1.</p></article>
       <article class="moment rv" style="background-image:url(https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=700&q=70)"><span class="km">6,706 km</span><div class="h"><small>Le soir</small>18:45</div><h3>Entre amis</h3><p>La Yard à trois, et un œil sur le classement du soir.</p></article>
-      <article class="moment rv" style="background-image:url(https://images.unsplash.com/photo-1760706112663-1b3932597980?auto=format&fit=crop&w=700&q=70)"><span class="km">1 km</span><div class="h"><small>La nuit</small>23:40</div><h3>Dernière minute</h3><p>Il reste 20 minutes. Un petit kilomètre, et la série tient.</p></article>
+      <article class="moment rv" style="background-image:url(https://images.unsplash.com/photo-1760706112663-1b3932597980?auto=format&fit=crop&w=700&q=70)"><span class="km">1 km</span><div class="h"><small>La nuit</small>23:40</div><h3>Dernière minute</h3><p>Il reste 20 minutes. Ton kilomètre quotidien, et la série tient.</p></article>
     </div>
   </div>
 </section>
@@ -540,7 +540,7 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
     <div class="rv">
       <span class="tag" style="background:rgba(255,255,255,.5)">Pour tout le monde</span>
       <p class="grand">Même en marchant,<br>ça compte.</p>
-      <p class="lead">DAILYARD n'est pas réservé aux athlètes. Un seul kilomètre à pied avant le dîner valide ton défi autant qu'un 10 km à fond. Le but, c'est de sortir, de prendre l'air et de passer un bon moment.</p>
+      <p class="lead">DAILYARD n'est pas réservé aux athlètes. Choisis 1 km et une petite marche par jour suffit : ta série compte autant que celle de quelqu'un qui fait 10 km. Le but, c'est de sortir, de prendre l'air et de passer un bon moment.</p>
     </div>
     <div class="galerie">
       <img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1597120590849-a1d5a743d155?auto=format&fit=crop&w=1000&q=70" alt="Groupe d'amis marchant sur un chemin en forêt">
@@ -563,7 +563,7 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
       <h2>Tout pour tenir dans la durée.</h2>
     </div>
     <div class="fonctions">
-      <div class="fn large rv"><span class="gros">🔥</span><h3>Ta série</h3><p>Chaque jour validé fait grandir ta série. Combien de jours d'affilée peux-tu tenir ? C'est le vrai défi de DAILYARD.</p></div>
+      <div class="fn large rv"><span class="gros">🔥</span><h3>Ta série</h3><p>Chaque jour où tu boucles ta distance fait grandir ta série. Combien de jours d'affilée peux-tu tenir ? C'est le vrai défi de DAILYARD.</p></div>
       <div class="fn rv"><span class="em">🧊</span><h3>Le gel du mois</h3><p>Un jour sans ? Un gel par mois protège ta série, posé automatiquement.</p></div>
       <div class="fn rv"><span class="em">🤝</span><h3>Courses entre amis</h3><p>Crée une course privée, partage le code et voyez qui tient le plus longtemps.</p></div>
       <div class="fn rv"><span class="em">☀️</span><h3>Le défi du dimanche</h3><p>Chaque dimanche, un défi surprise. Les 3 premiers sont les gagnants de la semaine.</p></div>
@@ -598,7 +598,7 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
     <div class="faq rv">
       <details><summary>C'est vraiment gratuit ?</summary><p>Oui. DAILYARD est gratuit, sans abonnement et sans publicité.</p></details>
       <details><summary>Quelles distances sont proposées ?</summary><p>Six distances : 1 km, 2 km, 3 km, 5 km, 6,706 km (la distance signature de DAILYARD) et 10 km. Chaque distance a son propre classement du jour.</p></details>
-      <details><summary>Je peux changer de distance tous les jours ?</summary><p>Oui. Chaque jour, tu choisis la distance qui te va. Ta série continue tant que tu valides un défi par jour, quelle que soit la distance.</p></details>
+      <details><summary>Je peux changer de distance ?</summary><p>Une fois par mois. Tu choisis ta distance pour le mois et tu la boucles chaque jour : c'est ce qui construit ta série. Le mois suivant, tu peux monter d'un cran, redescendre ou garder la même.</p></details>
       <details><summary>La marche compte vraiment ?</summary><p>Oui, à 100 %. Il n'y a pas de temps maximum : tant que la distance est faite avant minuit, le défi est validé.</p></details>
       <details><summary>Je peux faire ma distance en plusieurs fois ?</summary><p>Oui. Un bout le matin, un bout le soir : l'appli additionne tes sorties de la journée.</p></details>
       <details><summary>Et si je rate un jour ?</summary><p>Le gel du mois protège automatiquement ta série une fois par mois. Les gels Joker du parrainage prennent le relais si besoin.</p></details>
@@ -662,7 +662,7 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(229,218,195,.08);padding-
 (function(){
   /* Les distances proposées : à modifier ici si elles changent */
   var D=[
-    {img:"1560741282-a3ff4a507b4f",km:1,  aff:"1",     nom:"la Mini",     pour:"Pour bouger chaque jour",   txt:"Un kilomètre, c'est 12 minutes de marche. Parfait pour les jours chargés, pour débuter ou pour garder sa série quoi qu'il arrive."},
+    {img:"1560741282-a3ff4a507b4f",km:1,  aff:"1",     nom:"la Mini",     pour:"Pour bouger chaque jour",   txt:"Un kilomètre, c'est 12 minutes de marche. Parfait pour les jours chargés, pour débuter ou pour tenir sa série tout le mois, quoi qu'il arrive."},
     {img:"1610317482217-2b660603f46a",km:2,  aff:"2",     nom:"la Découverte",pour:"Pour prendre le rythme",  txt:"Le bon pas pour s'y mettre : une petite sortie qui fait du bien, à pied ou en trottinant, sans y passer la soirée."},
     {img:"1558724041-f4de24818f17",km:3,  aff:"3",     nom:"la Balade",   pour:"Pour reprendre ou marcher", txt:"Le format balade : une demi-heure à pied ou un quart d'heure en courant. Juste ce qu'il faut pour se vider la tête après la journée."},
     {img:"1504025468847-0e438279542c",km:5,  aff:"5",     nom:"la Classique",pour:"Le bon équilibre",          txt:"La distance que tout le monde connaît. Assez longue pour se dépenser, assez courte pour la caser dans n'importe quelle journée."},
